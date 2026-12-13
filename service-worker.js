@@ -1,4 +1,4 @@
-const CACHE='quickkeep-v3-23-shell';
+const CACHE='quickkeep-v3-25-shell';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',event=>{event.waitUntil((async()=>{const names=await caches.keys();await Promise.all(names.filter(n=>n.startsWith('quickkeep-v3-')&&n!==CACHE).map(n=>caches.delete(n)));await self.clients.claim()})())});

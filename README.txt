@@ -1,0 +1,1 @@
+Back up tasks. Replace index.html and service-worker.js in GitHub Pages repository, commit, open online and verify V3.25. Fixes broken Work/Personal queue condition; adds model and inference timeouts. Test Sample separately; retry one existing task. Do not clear site data.
