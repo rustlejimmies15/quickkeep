@@ -1,11 +1,13 @@
-QuickKeep V3.24 - offline WebLLM runtime test
+QuickKeep V3.23 - Offline-first PWA
 
-IMPORTANT: Back up tasks before updating. Replace root index.html, service-worker.js, manifest.webmanifest and icons in your GitHub Pages repository, and ADD webllm-runtime.js (about 6.8 MB). Keep all files in the repository root. Commit, wait for deployment, open online and reload until V3.24 is shown.
+1. Export your task backup from QuickKeep before updating.
+2. Extract this ZIP and upload index.html, service-worker.js, manifest.webmanifest, icon-192.png, icon-512.png to the root of your GitHub Pages quickkeep repository. Replace existing files, commit changes.
+3. Once deployed, open QuickKeep online in Waterfox and confirm V3.23. Reload once while online to activate the new service worker.
+4. Switch to airplane mode, close and reopen Waterfox, revisit the QuickKeep URL and create a test task. Return online afterward.
+5. Back up task data regularly. Browser storage is not a permanent database and may be cleared.
 
-This release bundles WebLLM 0.2.89 JavaScript locally and caches it in the app shell. No CDN import is needed for the WebLLM JavaScript runtime. Model weights, tokenizers and model-specific WASM libraries still need to download on first load and must remain in Waterfox browser cache for offline AI. The app selects the WebLLM Cache API backend. Cache eviction, site-data clearing, private mode or different browser origins can remove the model. No model weights are included in this ZIP.
+The app shell, task editing and rule-based note parsing are available offline after the initial successful installation. AI is NOT guaranteed offline: the WebLLM runtime is currently imported from a CDN and model caches depend on browser storage. This release deliberately does not claim offline AI support. Existing task data is not migrated or uploaded.
 
-TEST: While online choose the working Qwen2.5 0.5B q4f32 model, load it fully and process a sample note. Then enable airplane mode, close Waterfox, reopen QuickKeep and retry AI on a new harmless note. If the offline model load fails, capture the exact error. Do not clear site data; it may delete tasks and model cache.
+Waterfox may provide only Add to Home Screen rather than a standalone installed PWA. That depends on browser capabilities, not the app manifest alone.
 
-This is a test release. Runtime JavaScript is bundled and cached, but complete offline model loading is NOT verified on Waterfox Android. Do not use confidential work notes until you have validated your organisation's policy.
-
-Waterfox: open QuickKeep, tap the browser three-dot menu, look for Install or Add to Home Screen. A full standalone app icon may not be offered; a shortcut may still launch with Waterfox chrome. If no option, use the browser menu and check whether site shortcuts are permitted in Android settings.
+If a stale V3.22 version appears, reload while online, close and reopen Waterfox, and retry. Do not clear site data because that may delete your tasks.

@@ -1,7 +1,7 @@
 {
   "name": "QuickKeep",
   "short_name": "QuickKeep",
-  "description": "Local-first task capture and organisation",
+  "description": "Offline-first, local task capture and organisation",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
